@@ -5,6 +5,7 @@ install:
     :bytes:publishToMavenLocal
     :concurrent:publishToMavenLocal
     :config:publishToMavenLocal
+    :crypto:publishToMavenLocal
     :io:publishToMavenLocal
     :rlp:publishToMavenLocal
     :toml:publishToMavenLocal

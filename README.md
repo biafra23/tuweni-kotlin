@@ -6,8 +6,9 @@
 >
 > **What's different:**
 > - A subset of modules — **bytes, concurrent, config, io, rlp, toml, units** — was **ported from Java to Kotlin**. This conversion was done by Claude Code (not by Jako/the upstream team).
-> - The build targets **Java 17** instead of Java 21. The fork version is **`2.7.2-jvm17`**.
-> - The remaining modules (`crypto`, `net`, `devp2p`, `ssz`, `kademlia`) are **not** converted and are **not** published by this fork.
+> - The **crypto** module is also published, but remains **Java** (it builds on Java 17 unchanged — not converted to Kotlin).
+> - The build targets **Java 17** instead of Java 21. The fork version is **`2.7.2-jvm17.1`**.
+> - The remaining modules (`net`, `devp2p`, `ssz`, `kademlia`) are **not** published by this fork.
 >
 > ### Using it via JitPack
 >
@@ -20,9 +21,9 @@
 >     maven { url 'https://jitpack.io' }
 > }
 > dependencies {
->     implementation 'com.github.biafra23.tuweni-kotlin:tuweni-bytes:2.7.2-jvm17'
->     implementation 'com.github.biafra23.tuweni-kotlin:tuweni-units:2.7.2-jvm17'
->     // also: tuweni-concurrent, tuweni-config, tuweni-io, tuweni-rlp, tuweni-toml
+>     implementation 'com.github.biafra23.tuweni-kotlin:tuweni-bytes:2.7.2-jvm17.1'
+>     implementation 'com.github.biafra23.tuweni-kotlin:tuweni-units:2.7.2-jvm17.1'
+>     // also: tuweni-concurrent, tuweni-config, tuweni-crypto, tuweni-io, tuweni-rlp, tuweni-toml
 > }
 > ```
 >
@@ -38,15 +39,15 @@
 > <dependency>
 >   <groupId>com.github.biafra23.tuweni-kotlin</groupId>
 >   <artifactId>tuweni-bytes</artifactId>
->   <version>2.7.2-jvm17</version>
+>   <version>2.7.2-jvm17.1</version>
 > </dependency>
 > ```
 >
 > | Coordinate | Value |
 > | --- | --- |
 > | groupId | `com.github.biafra23.tuweni-kotlin` |
-> | artifactId | `tuweni-bytes`, `tuweni-concurrent`, `tuweni-config`, `tuweni-io`, `tuweni-rlp`, `tuweni-toml`, `tuweni-units` |
-> | version | `2.7.2-jvm17` |
+> | artifactId | `tuweni-bytes`, `tuweni-concurrent`, `tuweni-config`, `tuweni-crypto`, `tuweni-io`, `tuweni-rlp`, `tuweni-toml`, `tuweni-units` |
+> | version | `2.7.2-jvm17.1` |
 >
 > The `.tuweni-kotlin` suffix on the groupId is JitPack's multi-module convention. Inter-module and sources/javadoc artifacts are published too, so transitive dependencies and IDE navigation work out of the box.
 >

@@ -44,7 +44,7 @@ group = "io.consensys.tuweni"
 //////
 // Version numbering
 
-def versionNumber = '2.7.2-jvm17'
+def versionNumber = '2.7.2-jvm17.1'
 def buildVersion = versionNumber
 
 static String buildTag(releaseBuild) {
