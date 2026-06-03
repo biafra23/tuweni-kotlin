@@ -62,7 +62,7 @@ data class Endpoint(
       // Some implementations seem to send packets that either do not have the TCP port field, or to have an
       // RLP NULL value for it.
       var tcpPort: Int? = null
-      if (!reader.isComplete) {
+      if (!reader.isComplete()) {
         tcpPort = reader.readInt()
         if (tcpPort == 0) {
           tcpPort = null

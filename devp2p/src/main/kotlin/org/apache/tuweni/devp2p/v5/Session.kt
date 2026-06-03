@@ -72,7 +72,7 @@ internal class Session(
 
   private suspend fun sendPing(): AsyncCompletion {
     activePing?.let {
-      if (!it.isDone) {
+      if (!it.isDone()) {
         it.cancel()
       }
     }
@@ -145,7 +145,7 @@ internal class Session(
   private suspend fun handlePong(
     message: PongMessage,
   ) {
-    if (activePing?.isDone == true) {
+    if (activePing?.isDone() == true) {
       logger.trace("Received pong when no ping was active")
       return
     }
@@ -201,7 +201,7 @@ internal class Session(
   ) {
     val topic = Topic(message.topic.toHexString())
 
-    val existingTicket = if (!message.ticket.isEmpty) {
+    val existingTicket = if (!message.ticket.isEmpty()) {
       val ticket = Ticket.decrypt(message.ticket, sessionKey.initiatorKey)
       ticket.validate(nodeId, address.host(), now(), message.topic)
       ticket

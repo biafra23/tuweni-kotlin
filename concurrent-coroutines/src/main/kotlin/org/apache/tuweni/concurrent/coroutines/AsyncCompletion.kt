@@ -102,7 +102,7 @@ fun Job.asAsyncCompletion(): AsyncCompletion {
  */
 fun AsyncCompletion.asDeferred(): Deferred<Unit> {
   // Fast path if already completed
-  if (isDone) {
+  if (isDone()) {
     return try {
       CompletableDeferred(join())
     } catch (e: Throwable) {
@@ -137,7 +137,7 @@ fun AsyncCompletion.asDeferred(): Deferred<Unit> {
  */
 suspend fun AsyncCompletion.await() {
   // fast path when CompletableFuture is already done (does not suspend)
-  if (isDone) {
+  if (isDone()) {
     try {
       return join()
     } catch (e: CompletionException) {

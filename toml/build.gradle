@@ -20,6 +20,8 @@ generateGrammarSource {
   arguments << "-Xexact-output-dir"
 }
 
+compileKotlin.dependsOn generateGrammarSource
+
 javadoc { exclude '**/internal/**' }
 
 configurations {

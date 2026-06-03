@@ -44,8 +44,8 @@ group = "io.consensys.tuweni"
 //////
 // Version numbering
 
-def versionNumber = '2.7.2'
-def buildVersion = versionNumber + buildTag(buildRelease)
+def versionNumber = '2.7.2-jvm17'
+def buildVersion = versionNumber
 
 static String buildTag(releaseBuild) {
   if (releaseBuild == 'true' || System.getenv('BUILD_RELEASE') == 'true') {
@@ -203,8 +203,8 @@ allprojects {
   //////
   // Compiler arguments
 
-  sourceCompatibility = JavaVersion.VERSION_21
-  targetCompatibility = JavaVersion.VERSION_21
+  sourceCompatibility = JavaVersion.VERSION_17
+  targetCompatibility = JavaVersion.VERSION_17
 
   dependencies {
     errorprone 'com.google.errorprone:error_prone_core'
@@ -238,7 +238,7 @@ allprojects {
 
   tasks.withType(KotlinCompile).configureEach {
     compilerOptions {
-      jvmTarget = JvmTarget.JVM_21
+      jvmTarget = JvmTarget.JVM_17
       allWarningsAsErrors = true
       freeCompilerArgs = [
         '-Xjsr305=strict',

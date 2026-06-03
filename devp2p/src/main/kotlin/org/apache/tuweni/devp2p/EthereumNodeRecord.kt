@@ -92,7 +92,7 @@ class EthereumNodeRecord(
 
       val data = mutableMapOf<String, Bytes>()
       val listData = mutableMapOf<String, List<Bytes>>()
-      while (!reader.isComplete) {
+      while (!reader.isComplete()) {
         val key = reader.readString()
         if (reader.nextIsList()) {
           listData[key] = reader.readListContents { listreader ->

@@ -134,7 +134,7 @@ internal class PingPacket private constructor(
           val from = reader.readList { r -> Endpoint.readFrom(r) }
           val to = reader.readList { r -> Endpoint.readFrom(r) }
           val expiration = reader.readLong() // seconds
-          val seq: Long? = if (!reader.isComplete) {
+          val seq: Long? = if (!reader.isComplete()) {
             reader.readLong()
           } else {
             null
@@ -207,7 +207,7 @@ internal class PongPacket private constructor(
           val to = reader.readList { r -> Endpoint.readFrom(r) }
           val pingHash = Bytes32.wrap(reader.readValue())
           val expiration = reader.readLong() // seconds
-          val seq: Long? = if (!reader.isComplete) {
+          val seq: Long? = if (!reader.isComplete()) {
             reader.readLong()
           } else {
             null
@@ -343,7 +343,7 @@ internal class NeighborsPacket private constructor(
         return RLP.decodeList(payload) { reader ->
           val nodes = mutableListOf<Node>()
           reader.readList { r ->
-            while (!r.isComplete) {
+            while (!r.isComplete()) {
               val node = r.readList { nr -> Node.readFrom(nr) }
               nodes.add(node)
             }

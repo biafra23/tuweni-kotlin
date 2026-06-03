@@ -85,7 +85,7 @@ fun <T> Deferred<T>.asAsyncResult(): AsyncResult<T> {
  */
 fun <T> AsyncResult<T>.asDeferred(): Deferred<T> {
   // Fast path if already completed
-  if (isDone) {
+  if (isDone()) {
     return try {
       @Suppress("UNCHECKED_CAST")
       CompletableDeferred(get() as T)
@@ -98,7 +98,8 @@ fun <T> AsyncResult<T>.asDeferred(): Deferred<T> {
   val result = CompletableDeferred<T>()
   whenComplete { value, exception ->
     if (exception == null) {
-      result.complete(value)
+      @Suppress("UNCHECKED_CAST")
+      result.complete(value as T)
     } else {
       result.completeExceptionally(exception)
     }
@@ -121,7 +122,7 @@ fun <T> AsyncResult<T>.asDeferred(): Deferred<T> {
  */
 suspend fun <T> AsyncResult<T>.await(): T {
   // fast path when CompletableFuture is already done (does not suspend)
-  if (isDone) {
+  if (isDone()) {
     try {
       @Suppress("UNCHECKED_CAST")
       return get() as T
