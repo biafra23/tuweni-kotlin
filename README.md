@@ -1,5 +1,59 @@
 # Tuweni: Blockchain Libraries for Java (& Kotlin)
 
+> ## ⚠️ About this fork (`tuweni-kotlin`)
+>
+> This is an **unofficial fork** of [Apache Tuweni](https://github.com/Consensys/tuweni) 2.7.2. It is **not** maintained by Consensys or the upstream project.
+>
+> **What's different:**
+> - A subset of modules — **bytes, concurrent, config, io, rlp, toml, units** — was **ported from Java to Kotlin**. This conversion was done by Claude Code (not by Jako/the upstream team).
+> - The build targets **Java 17** instead of Java 21. The fork version is **`2.7.2-jvm17`**.
+> - The remaining modules (`crypto`, `net`, `devp2p`, `ssz`, `kademlia`) are **not** converted and are **not** published by this fork.
+>
+> ### Using it via JitPack
+>
+> The converted modules are published on demand through [JitPack](https://jitpack.io/#biafra23/tuweni-kotlin).
+>
+> **Gradle:**
+> ```gradle
+> repositories {
+>     mavenCentral()
+>     maven { url 'https://jitpack.io' }
+> }
+> dependencies {
+>     implementation 'com.github.biafra23.tuweni-kotlin:tuweni-bytes:2.7.2-jvm17'
+>     implementation 'com.github.biafra23.tuweni-kotlin:tuweni-units:2.7.2-jvm17'
+>     // also: tuweni-concurrent, tuweni-config, tuweni-io, tuweni-rlp, tuweni-toml
+> }
+> ```
+>
+> **Maven:**
+> ```xml
+> <repositories>
+>   <repository>
+>     <id>jitpack.io</id>
+>     <url>https://jitpack.io</url>
+>   </repository>
+> </repositories>
+>
+> <dependency>
+>   <groupId>com.github.biafra23.tuweni-kotlin</groupId>
+>   <artifactId>tuweni-bytes</artifactId>
+>   <version>2.7.2-jvm17</version>
+> </dependency>
+> ```
+>
+> | Coordinate | Value |
+> | --- | --- |
+> | groupId | `com.github.biafra23.tuweni-kotlin` |
+> | artifactId | `tuweni-bytes`, `tuweni-concurrent`, `tuweni-config`, `tuweni-io`, `tuweni-rlp`, `tuweni-toml`, `tuweni-units` |
+> | version | `2.7.2-jvm17` |
+>
+> The `.tuweni-kotlin` suffix on the groupId is JitPack's multi-module convention. Inter-module and sources/javadoc artifacts are published too, so transitive dependencies and IDE navigation work out of the box.
+>
+> ---
+>
+> The original upstream README follows.
+
 [![Github build](https://github.com/tmio/tuweni/workflows/assemble/badge.svg)](https://github.com/tmio/tuweni/actions)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://github.com/tmio/tuweni/blob/main/LICENSE)
 [![Maven Central](https://maven-badges.herokuapp.com/maven-central/io.tmio/tuweni-tuweni/badge.svg?style=plastic)](https://maven-badges.herokuapp.com/maven-central/io.tmio/tuweni-tuweni)
