@@ -316,9 +316,11 @@ allprojects {
       archives jar
     }
 
-	signing {
-      useGpgCmd()
-      sign configurations.archives
+	if (System.getenv('JITPACK') != 'true') {
+      signing {
+        useGpgCmd()
+        sign configurations.archives
+      }
     }
 
 	publishing {

@@ -1,0 +1,12 @@
+jdk:
+  - openjdk17
+install:
+  - ./gradlew
+    :bytes:publishToMavenLocal
+    :concurrent:publishToMavenLocal
+    :config:publishToMavenLocal
+    :io:publishToMavenLocal
+    :rlp:publishToMavenLocal
+    :toml:publishToMavenLocal
+    :units:publishToMavenLocal
+    -x test
